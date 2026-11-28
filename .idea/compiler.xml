@@ -11,11 +11,13 @@
         <module name="job" />
         <module name="canditature" />
         <module name="eureka" />
+        <module name="ApiGateway" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
+      <module name="ApiGateway" options="-parameters" />
       <module name="candidat" options="-parameters" />
       <module name="canditature" options="-parameters" />
       <module name="eureka" options="-parameters" />

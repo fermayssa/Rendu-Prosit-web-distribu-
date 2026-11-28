@@ -2,6 +2,9 @@ package com.awd.candidat.entity;
 
 import jakarta.persistence.*;
 
+import java.util.HashSet;
+import java.util.Set;
+
 @Entity
 @Table(name = "candidate")
 public class Candidate {
@@ -18,6 +21,14 @@ public class Candidate {
 
     @Column(nullable = false, unique = true)
     private String email;
+
+    @ElementCollection
+    private Set<Long> favoriteJobs = new HashSet<>();
+
+    public Set<Long> getFavoriteJobs() { return favoriteJobs; }
+    public void setFavoriteJobs(Set<Long> favoriteJobs) {
+        this.favoriteJobs = favoriteJobs;
+    }
 
     /**
      * Owning side of the one-to-one relationship: candidate.address_id -> address.id.
