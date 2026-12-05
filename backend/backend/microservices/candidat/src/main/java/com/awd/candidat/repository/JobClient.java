@@ -6,7 +6,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import java.util.List;
-@FeignClient(name = "job", url = "http://localhost:8082")
+@FeignClient(name = "job")
 public interface JobClient {
     @GetMapping("/api/jobs")
     List<JobDTO> findAll();
