@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 
 @EnableDiscoveryClient
 @SpringBootApplication
+
 public class ApiGatewayApplication {
 
     public static void main(String[] args) {
@@ -19,8 +20,16 @@ public class ApiGatewayApplication {
     @Bean
     public RouteLocator gatewayRoutes(RouteLocatorBuilder builder) {
         return builder.routes()
-                .route("Candidat", r -> r.path("/candidat/**")
-                        .uri("lb://candidat"))
+                .route("candidat", r -> r.path("/api/candidates/**", "/api/addresses/**")
+                        .uri("lb://CANDIDAT"))
+                .route("job", r -> r.path("/api/jobs/**", "/api/categories/**")
+                        .uri("lb://JOB"))
+                .route("candidature", r -> r.path("/api/applications/**")
+                        .uri("lb://CANDIDATURE"))
+                .route("meeting", r -> r.path("/api/meetings/**")
+                        .uri("lb://MEETING"))
+                .route("notification", r -> r.path("/api/notifications/**")
+                        .uri("lb://NOTIFICATION"))
                 .build();
     }
 }
