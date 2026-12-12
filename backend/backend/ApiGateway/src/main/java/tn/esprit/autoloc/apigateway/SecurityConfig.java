@@ -1,3 +1,4 @@
+package tn.esprit.autoloc.apigateway;
 import org.springframework.context.annotation.*;
 import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
