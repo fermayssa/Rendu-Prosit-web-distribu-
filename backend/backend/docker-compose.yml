@@ -1,0 +1,34 @@
+  services:
+    eureka:
+      build: ./eureka
+      image: mayssaferjeni/eureka:1.0
+      container_name: eureka
+      ports:
+        - "8761:8761"
+
+    rabbitmq:
+      image: rabbitmq:3-management
+      container_name: rabbitmq
+      ports:
+        - "5672:5672"
+        - "15672:15672"
+      environment:
+        - RABBITMQ_DEFAULT_USER=guest
+        - RABBITMQ_DEFAULT_PASS=guest
+
+    candidat:
+      build: ./microservices/candidat
+      image: mayssaferjeni/candidat:1.0
+      container_name: candidat
+      ports:
+        - "8090:8081"
+      depends_on:
+        - eureka
+        - rabbitmq
+      restart: on-failure
+      environment:
+        - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://eureka:8761/eureka
+        - SPRING_RABBITMQ_HOST=rabbitmq
+        - SPRING_RABBITMQ_PORT=5672
+        - SPRING_RABBITMQ_USERNAME=guest
+        - SPRING_RABBITMQ_PASSWORD=guest
